@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Pathfinding Visualizer — BFS / DFS / IDDFS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <header>
+    <h1>AI Pathfinding Visualizer</h1>
+    <p>Visualize BFS, DFS, and IDDFS Algorithms in Action</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <h2> Control Panel</h2>
+
+      <div class="control-row">
+        <label>Algorithm
+          <select id="algorithm">
+            <option style="background:black;"value="BFS">BFS</option>
+            <option style="background:black;"value="DFS">DFS</option>
+            <option style="background:black;"value="IDDFS">IDDFS</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="control-row">
+        <label>Rows 
+          <input id="rows" type="number" min="5" max="60" value="10">
+        </label>
+        <label>Cols 
+          <input id="cols" type="number" min="5" max="80" value="20">
+        </label>
+        <label>Speed (ms)
+          <input id="speed" type="range" min="5" max="200" value="40">
+        </label>
+      </div>
+
+      <div class="control-row">
+        <button id="generateGrid"> Create Grid</button>
+        <button id="runBtn" class="primary"> Run</button>
+        <button id="stopBtn"> Stop</button>
+        <button id="clearBtn">Clear</button>
+      </div>
+
+      <div class="control-row">
+        <button id="randomWalls"> Random Walls</button>
+        <button id="resetWalls"> Reset Walls</button>
+      </div>
+
+      <div class="info">
+        <div>Start: <span id="startPos">—</span></div>
+        <div>End: <span id="endPos">—</span></div>
+        <div>Visited: <span id="visitedCount">0</span></div>
+        <div>Path: <span id="pathLen">0</span></div>
+        <div>Algo: <span id="algoInfo">—</span></div>
+      </div>
+
+      <p class="hint">
+        🖱 Left-click to set <b>Start</b> and <b>End</b> • Right-click to toggle <b>Walls</b>
+      </p>
+    </section>
+    <section class="canvas">
+      <div id="grid"></div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
